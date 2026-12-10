@@ -13,7 +13,7 @@ export const connectDB = async () => {
             process.env.MONGODB_URI,
             {
                 dbName: DB_NAME,
-                serverSelectionTimeoutMS: 10000,
+                serverSelectionTimeoutMS: 1000,
             }
         );
 
