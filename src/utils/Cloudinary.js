@@ -1,5 +1,4 @@
 import { v2 as cloudinary } from "cloudinary";
-import { unlink } from "node:fs/promises";
 
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -10,8 +9,6 @@ cloudinary.config({
 const uplodeFileOnCloudinary = async (localFilePath) => {
 
     if (!localFilePath) return null;
-
-    try {
 
         const response = await cloudinary.uploader.upload(
             localFilePath,
@@ -24,22 +21,6 @@ const uplodeFileOnCloudinary = async (localFilePath) => {
 
         return response;
 
-    } finally {
-
-        try {
-            await unlink(localFilePath);
-        } catch (cleanupError) {
-
-            if (cleanupError.code !== "ENOENT") {
-                console.error(
-                    "Temporary file cleanup failed:",
-                    cleanupError.message
-                );
-            }
-
-        }
-
-    }
 
 };
 
