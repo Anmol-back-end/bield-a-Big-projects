@@ -1,6 +1,7 @@
+
 import mongoose, { Schema } from "mongoose";
 import jwt from "jsonwebtoken";
-import bcrypt from "bcrypt"
+import bcrypt from "bcrypt";
 
 const userSchema = new Schema(
     {
@@ -16,21 +17,26 @@ const userSchema = new Schema(
         email: {
             type: String,
             required: true,
+            unique: true,
             trim: true,
             lowercase: true
         },
+
         fullName: {
             type: String,
             required: true,
+            trim: true,
             index: true
         },
+
         avatar: {
-            type: String, // clodenary uri
+            type: String,
             required: true
         },
+
         coverImage: {
-            type: String, // clodenary uri
-            required: true
+            type: String,
+            default: ""
         },
 
         watchHistory: [
@@ -42,53 +48,73 @@ const userSchema = new Schema(
 
         password: {
             type: String,
-            requried: true
+            required: true
         },
 
         refreshToken: {
             type: String
         }
-    }, { timestamps: true }
-)
 
+    },
+    { timestamps: true }
+);
+
+
+// Password Hashing Middleware
 userSchema.pre("save", async function () {
 
-    if (!this.isModified("password")) return next();
+    if (!this.isModified("password")) return;
 
-    this.password = bcrypt.hash(this.password, 10)
-    next()
-})
+    this.password = await bcrypt.hash(this.password, 10);
 
-userSchema.methods.ispasswordCorrect = async function (password) {
+});
+
+
+// Password Comparison Method
+userSchema.methods.isPasswordCorrect = async function (password) {
+
     return await bcrypt.compare(password, this.password);
-}
 
+};
+
+
+// Access Token Generation
 userSchema.methods.generateAccessToken = function () {
+
     return jwt.sign(
         {
-            _id: this.id,
-            email: this.imail,
+            _id: this._id,
+            email: this.email,
             username: this.username,
-            fullName: this.fullName,
+            fullName: this.fullName
         },
+
         process.env.ACCESS_TOKEN_SECRET,
+
         {
             expiresIn: process.env.ACCESS_TOKEN_EXPIRY
-        },
-    )
-}
-userSchema.methods.generateRefrashToken = function () {
+        }
+    );
+
+};
+
+
+// Refresh Token Generation
+userSchema.methods.generateRefreshToken = function () {
 
     return jwt.sign(
         {
-            _id: this.id,
+            _id: this._id
         },
+
         process.env.REFRESH_TOKEN_SECRET,
+
         {
             expiresIn: process.env.REFRESH_TOKEN_EXPIRY
-        },
-    )
-}
+        }
+    );
+
+};
 
 
 export const User = mongoose.model("User", userSchema);

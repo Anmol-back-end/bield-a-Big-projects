@@ -1,32 +1,46 @@
 import { v2 as cloudinary } from "cloudinary";
-import console from "console";
-import fs from "fs";
+import { unlink } from "node:fs/promises";
 
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
     api_key: process.env.CLOUDINARY_API_KEY,
     api_secret: process.env.CLOUDINARY_API_SECRET,
-})
+});
 
-const uplodeFileOnCloudinary = async (localfilepath) => {
+const uplodeFileOnCloudinary = async (localFilePath) => {
+
+    if (!localFilePath) return null;
+
     try {
-        if (!localfilepath) return null;
 
-        const response = await cloudinary.uploader.upload
-            (localfilepath, {
-                resource_type: "auto"
-            })
+        const response = await cloudinary.uploader.upload(
+            localFilePath,
+            {
+                resource_type: "auto",
+            }
+        );
 
-            console.log('file uploded seccessfully' , response.url)
-            return response;
+        console.log("File uploaded successfully:", response.secure_url);
 
-    } catch (error) {
-        fs.unlinkSync(localfilepath);
-        return null
+        return response;
+
+    } finally {
+
+        try {
+            await unlink(localFilePath);
+        } catch (cleanupError) {
+
+            if (cleanupError.code !== "ENOENT") {
+                console.error(
+                    "Temporary file cleanup failed:",
+                    cleanupError.message
+                );
+            }
+
+        }
 
     }
-}
 
+};
 
-export {uplodeFileOnCloudinary};
-
+export { uplodeFileOnCloudinary };
