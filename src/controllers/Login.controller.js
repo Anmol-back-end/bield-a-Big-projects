@@ -75,4 +75,5 @@ const loginUser = asyncHandler(async (req, res) => {
 
 export {
     loginUser,
+    generateAccessAndRefreshToken
 }
