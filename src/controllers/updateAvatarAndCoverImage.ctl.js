@@ -2,6 +2,7 @@ import { asyncHandler } from '../utils/AsyncHandlear.js';
 import { uplodeFileOnCloudinary } from '../utils/Cloudinary.js';
 import { ApiError } from '../utils/ApiError.js';
 import { ApiResponse } from '../utils/Apiresponce.js';
+import { deleteFiles } from '../utils/deletefiles.js';
 
 const updateAvatar = asyncHandler(async (req, res) => {
 
@@ -12,6 +13,7 @@ const updateAvatar = asyncHandler(async (req, res) => {
     }
 
     const avatar = await uplodeFileOnCloudinary(avatarLocalPath);
+    await deleteFiles(avatarLocalPath);
 
     if (!avatar.url) {
         throw new ApiError(404, "somting went wrong please try again")
@@ -50,6 +52,7 @@ const updatecoverImage = asyncHandler(async (req, res) => {
     }
 
     const coverImage = await uplodeFileOnCloudinary(coverImageLocalPath);
+    await deleteFiles(coverImageLocalPath);
 
     if (!coverImage.url) {
         throw new ApiError(404, "somting went wrong please try again")
