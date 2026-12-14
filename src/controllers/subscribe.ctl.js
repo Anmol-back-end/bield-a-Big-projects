@@ -1,8 +1,7 @@
-import { asyncHandler } from "../utils/AsyncHandlear";
-import { ApiError } from "../utils/ApiError";
-import { User } from "../models/User.model";
-import { ApiResponse } from "../utils/ApiResponse";
-
+import { asyncHandler } from "../utils/AsyncHandlear.js";
+import { ApiResponse } from "../utils/Apiresponce.js";
+import { User } from "../modals/User.modals.js";
+import { ApiError } from "../utils/ApiError.js";
 
 const subscribe = asyncHandler(async (req, res) => {
     const { username } = req.params;
@@ -42,9 +41,15 @@ const subscribe = asyncHandler(async (req, res) => {
                     $size: "$subscribme"
                 },
                 isSubscribed: {
-                    $cond: { $in: [req?.user?._id, "$subscriptions.subscriber"] },
-                    then: true,
-                    else: false
+                    $cond: {
+                        if: {
+                            $in: [
+                                req?.user?._id, "$subscriptions.subscriber"
+                            ]
+                        },
+                        then: true,
+                        else: false
+                    }
                 }
             }
         },

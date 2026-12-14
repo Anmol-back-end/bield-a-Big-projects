@@ -3,6 +3,8 @@ import { uplodeFileOnCloudinary } from '../utils/Cloudinary.js';
 import { ApiError } from '../utils/ApiError.js';
 import { ApiResponse } from '../utils/Apiresponce.js';
 import { deleteFiles } from '../utils/deletefiles.js';
+import { User } from "../modals/User.modals.js";
+
 
 const updateAvatar = asyncHandler(async (req, res) => {
 

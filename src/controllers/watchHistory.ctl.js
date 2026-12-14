@@ -1,7 +1,7 @@
-import { asyncHandler } from "../utils/AsyncHandlear";
-import { ApiError } from "../utils/ApiError";
-import { User } from "../models/User.model";
-import { ApiResponse } from "../utils/ApiResponse";
+import { asyncHandler } from "../utils/AsyncHandlear.js";
+import { ApiError } from "../utils/ApiError.js";
+import { User } from "../modals/User.modals.js";
+import { ApiResponse } from "../utils/Apiresponce.js";
 import mongoose from "mongoose";
 
 const watchHistory = asyncHandler(async (req, res) => {

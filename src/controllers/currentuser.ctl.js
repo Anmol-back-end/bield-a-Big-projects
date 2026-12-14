@@ -7,4 +7,4 @@ const getCurrentUser = asyncHandler(async (req, res) => {
     );
 });
 
-export { getCurrentUser };
+export { getCurrentUser }; 

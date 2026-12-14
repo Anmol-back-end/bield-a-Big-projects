@@ -1,4 +1,4 @@
-import { User } from "../modals/User.modals";
+import { User } from "../modals/User.modals.js";
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/Apiresponce.js";
 import { asyncHandler } from "../utils/AsyncHandlear.js";

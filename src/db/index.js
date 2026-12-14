@@ -1,19 +1,15 @@
-
 import mongoose from "mongoose";
 import dns from "node:dns";
-
 import { DB_NAME } from "../constants.js";
-
-// DNS configuration for local development
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 export const connectDB = async () => {
     try {
+        dns.setServers(["8.8.8.8"]);
+
         const connectionInstance = await mongoose.connect(
-            process.env.MONGODB_URI,
+            `${process.env.MONGODB_URI}/${DB_NAME}`,
             {
-                dbName: DB_NAME,
-                serverSelectionTimeoutMS: 1000,
+                serverSelectionTimeoutMS: 30000,
             }
         );
 

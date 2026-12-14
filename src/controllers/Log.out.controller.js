@@ -7,9 +7,9 @@ export const logout = asyncHandler(async (req, res) => {
     await User.findByIdAndUpdate(
         req.user._id,
         {
-            $set: {
-                refreshToken: undefined
-            }
+            $unset: {
+                refreshToken:1 // this remove the field from the document
+            },
         },
         {
             new: true
