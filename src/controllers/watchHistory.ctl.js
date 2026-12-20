@@ -16,7 +16,7 @@ const watchHistory = asyncHandler(async (req, res) => {
             $lookup: {
                 from: "videos",
                 localField: "watchHistory",
-                foreignField: "owner",
+                foreignField: "_id",
                 as: "watchedVideos",
                 pipeline: [
                     {
