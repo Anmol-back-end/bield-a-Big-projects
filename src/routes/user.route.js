@@ -11,8 +11,21 @@ import { updateAccountDetails } from "../controllers/updateAcountDetails.ctl.js"
 import { updateAvatar, updatecoverImage } from "../controllers/updateAvatarAndCoverImage.ctl.js";
 import { subscribe } from "../controllers/subscribe.ctl.js";
 import { watchHistory } from "../controllers/watchHistory.ctl.js";
+import { comment } from "../controllers/a_comment.ctl.js";
+import { uploadVideo } from "../controllers/a_upload_viedo.ctl.js";
+import { homefeed } from "../controllers/a_A-home.ctl.js";
+import { currentViedo } from "../controllers/a_viedo.ctl.js";
 
 const router = Router();
+
+// Home route
+
+router.route("/home/viedo").get(homefeed)
+
+router.route("/viedo/:viedoId/play").post(currentViedo) 
+//yaha par viedoId ui se aayega kuchh aise (`/viedo/:${viedoId}/play`), jaha viedoId ek vireable hai
+
+// end this route mean home route
 
 router.route("/rejester").post(
     upload.fields([
@@ -45,9 +58,24 @@ router.route("/updateavatar").patch(verifyJWT, upload.single("avatar"), updateAv
 
 router.route("/updatecoverimage").patch(verifyJWT, upload.single("coverImage"), updatecoverImage);
 
-router.route("/profile/:username").post(verifyJWT , subscribe);
+router.route("/profile/:username").post(verifyJWT, subscribe);
 
 router.route("/profile/watchhistory").get(verifyJWT, watchHistory);
+
+// system project routes
+
+router.route("/upload/video").post(verifyJWT, upload.fields([
+    {
+        name: viedo,
+        maxCount: 1
+    },
+    {
+        name: thumbnail,
+        maxCount: 1
+    }
+]), uploadVideo);
+
+router.route("/comment").post(verifyJWT, comment);
 
 export default router;
 
