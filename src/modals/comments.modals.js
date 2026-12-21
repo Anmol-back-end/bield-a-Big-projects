@@ -1,6 +1,5 @@
 import mongoose , {Schema} from "mongoose";
 import mongooseAggregatePaginate from "mongoose-aggregate-paginate-v2";
-import { Viedo } from "./Viedo.modals";
 
 const commentSchema = new Schema({
     content:{
